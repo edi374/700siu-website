@@ -1,0 +1,135 @@
+
+@font-face {
+    font-family: 'my-font';
+    src: url('fonts/urban_jungle/UrbanJungleDEMO.otf') format('truetype');
+}
+
+/* 1. Reset auf Chaos-Modus */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Der nervigste Cursor überhaupt */
+    cursor: wait; 
+}
+
+/* 2. Mobile First Chaos (Standard-Styles) */
+body {
+    background-image: url(pics/siu.jpeg);
+    font-family: "Times New Roman", serif; /* "Hässlicher" Standard-Font */
+    overflow-x: hidden;
+    word-break: break-all;
+    height: 100vh;
+}
+
+/* 3. Ein extrem nerviger Lauftext oben */
+.scrolling-text {
+    background: yellow;
+    color: red;
+    font-weight: bold;
+    padding: 5px;
+    white-space: nowrap;
+    animation: marquee 5s linear infinite;
+    font-size: 1.2rem;
+    border-bottom: 3px double black;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* 4. Der Titel: Maximal kaputt */
+.glitch-text {
+    font-family: my-font;
+    font-size: 5rem;
+    text-align: center;
+    color: white;
+    background: black;
+    padding: 10px;
+    margin: 20px 0;
+    border: 1px solid #000000;
+    animation: shake 1s infinite alternate;
+    line-height: 0.8;
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0,2deg); }
+    100% { transform: translate(-1px, -1px) rotate(-0.2deg); }
+}
+
+/* 5. Container & Links (Mobile: Gestapelt und schief) */
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 50px; /* Viel zu große Lücken */
+    padding: 20px;
+}
+
+.container a {
+    display: block;
+    font-size: 2rem;
+    padding: 20px;
+    text-transform: uppercase;
+    text-decoration: blink;
+    border: 5px outset #ccc;
+    background: silver;
+    color: black;
+    box-shadow: 8px 10px 0px rgb(255, 0, 0);
+    transform: rotate(5deg);
+}
+
+#latest-vid {
+    background: silver !important;
+    color: blue !important;
+    font-weight: bolder;
+    transform: rotate(-12deg);
+    animation: flash 2.5s infinite;
+}
+
+@keyframes flash {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    55% { opacity: 1; }
+    100% { opacity: 1; }
+}
+
+/* 6. "Kaputter" Overlay-Effekt */
+.glitch-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(transparent, rgba(255,255,255,0.05) 50%, transparent 100%);
+    background-size: 100% 4px;
+    pointer-events: none; /* Man kann durchklicken */
+    z-index: 9999;
+}
+
+/* 7. DESKTOP ANPASSUNG (Hier wird es erst recht unübersichtlich) */
+@media (min-width: 768px) {
+    body {
+        background-image: url(pics/siu.jpeg);
+    }
+
+    .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        height: 100%;
+    }
+
+    .container a {
+        position: relative;
+        width: 300px;
+        height: 100px;
+    }
+
+    /* Links fliegen auf Desktop irgendwo rum */
+    .container a:nth-child(1) { top: 10%; left: 10%; z-index: 10; }
+    .container a:nth-child(2) { top: 60%; left: 10%; z-index: 10; }
+    .container a:nth-child(3) { top: 30%; left: 70%; z-index: 10; }
+}
+
+/* Versteckter Bonus-Effekt: Textauswahl sieht schrecklich aus */
+::selection {
+    background: lime;
+    color: pink;
+}
